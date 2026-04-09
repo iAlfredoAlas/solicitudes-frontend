@@ -1,0 +1,63 @@
+<h2>Buscar Solicitudes</h2>
+
+<input [(ngModel)]="employeeId" placeholder="Employee ID" />
+<select [(ngModel)]="status">
+  <option value="">Todos</option>
+  <option value="PENDIENTE">Pendiente</option>
+  <option value="APROBADA">Aprobada</option>
+  <option value="RECHAZADA">Rechazada</option>
+</select>
+
+<button (click)="buscar()">Buscar</button>
+
+<hr>
+
+<table border="1" *ngIf="solicitudes.length > 0">
+  <thead>
+    <tr>
+      <th>Tipo</th>
+      <th>Inicio</th>
+      <th>Fin</th>
+      <th>Días</th>
+      <th>Estado</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let s of solicitudes">
+      <td>{{ s.type }}</td>
+      <td>{{ s.startDate }}</td>
+      <td>{{ s.endDate }}</td>
+      <td>{{ s.daysRequested }}</td>
+      <td>{{ s.status }}</td>
+      <td>
+        <button *ngIf="s.status === 'PENDIENTE'" (click)="decision(s.id!, 'APROBADA')">
+            Aprobar
+        </button>
+
+        <button *ngIf="s.status === 'PENDIENTE'" (click)="decision(s.id!, 'RECHAZADA')">
+            Rechazar
+        </button>
+    </td>
+    </tr>
+  </tbody>
+</table>
+
+
+<h3>Crear Solicitud</h3>
+
+<input [(ngModel)]="nuevo.employeeId" placeholder="Employee ID" />
+
+<select [(ngModel)]="nuevo.type">
+  <option value="VACACIONES">Vacaciones</option>
+  <option value="PERMISO">Permiso</option>
+</select>
+
+<input type="date" [(ngModel)]="nuevo.startDate" />
+<input type="date" [(ngModel)]="nuevo.endDate" />
+
+<input [(ngModel)]="nuevo.reason" placeholder="Motivo" />
+
+<button (click)="crear()">Crear</button>
+
+<hr>
